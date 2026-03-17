@@ -1,0 +1,32 @@
+[
+  {
+    "description": "Lunch",
+    "amount": 15.5,
+    "category": "Food",
+    "timestamp": "2026-03-16T00:52:11.131994"
+  },
+  {
+    "description": "chai and samosa",
+    "amount": 50.0,
+    "category": "Food",
+    "timestamp": "2026-03-16T00:52:47.418595"
+  },
+  {
+    "description": "coffee",
+    "amount": 30.0,
+    "category": "Food",
+    "timestamp": "2026-03-16T01:11:15.941113"
+  },
+  {
+    "description": "chicken @ khurakh",
+    "amount": 111.0,
+    "category": "Protein Food",
+    "timestamp": "2026-03-16T01:24:53.166648"
+  },
+  {
+    "description": "skd",
+    "amount": 120.0,
+    "category": "Food",
+    "timestamp": "2026-03-16T01:25:24.966431"
+  }
+]

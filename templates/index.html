@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .form-group .btn {
+            margin-top: 24px;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .summary-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .summary-card .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .summary-card .value {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .category-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .category-tag {
+            background: #f0f0f0;
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .amount {
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .category-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        
+        .filter-banner {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .filter-banner a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .budget-section {
+            margin-top: 20px;
+        }
+        
+        .budget-item {
+            margin-bottom: 15px;
+        }
+        
+        .budget-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .budget-category {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .budget-amounts {
+            color: #666;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #667eea;
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-fill.over {
+            background: #e74c3c;
+        }
+        
+        .progress-fill.green {
+            background: #27ae60;
+        }
+        
+        .progress-fill.orange {
+            background: #f39c12;
+        }
+        
+        .budget-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 6px;
+        }
+        
+        .budget-link:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .live-rate-bar {
+            background: rgba(255,255,255,0.15);
+            border-radius: 8px;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        .live-rate-bar span {
+            opacity: 0.9;
+        }
+        
+        .live-rate-bar .rate {
+            font-weight: 600;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+        
+        .btn-small:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+        
+        .btn-edit {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .edit-form {
+            display: none;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .edit-form.active {
+            display: block;
+        }
+        
+        .edit-form-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .edit-form input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .edit-form input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .edit-form .btn-small {
+            padding: 8px 12px;
+        }
+        
+        .btn-cancel {
+            background: #95a5a6;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Expense Tracker</h1>
+        
+        {% if live_rates.usd_inr_rate %}
+        <div class="live-rate-bar">
+            <span>USD/INR: <span class="rate">{{ "%.2f"|format(live_rates.usd_inr_rate) }}</span></span>
+            <span>Rs1000 = <span class="rate">${{ "%.2f"|format(1000 / live_rates.usd_inr_rate) }}</span></span>
+            <span>Updated: {{ live_rates.last_updated|format_datetime if live_rates.last_updated else 'N/A' }}</span>
+        </div>
+        {% endif %}
+        
+        <a href="/budgets" class="budget-link">Manage Budgets</a>
+        <a href="/ideas" class="budget-link">Content Ideas</a>
+        <a href="/posts" class="budget-link">Post Generator</a>
+        <a href="/logout" class="budget-link">Logout</a>
+        
+        <div class="card">
+            <h2>Add New Expense</h2>
+            <form action="/add" method="POST" class="form-row">
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" name="description" placeholder="e.g., Lunch at cafe" required>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount (Rs)</label>
+                    <input type="number" id="amount" name="amount" placeholder="0.00" step="0.01" min="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <input type="text" id="category" name="category" placeholder="e.g., Food" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn">Add Expense</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="card">
+            <h2>Summary</h2>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="label">Total Expenses</div>
+                    <div class="value">{{ total_count }}</div>
+                </div>
+                <div class="summary-card">
+                    <div class="label">Total Amount</div>
+                    <div class="value">Rs{{ "%.2f"|format(total_amount) }}</div>
+                </div>
+                <div class="summary-card">
+                    <div class="label">Total in USD</div>
+                    <div class="value">${{ "%.2f"|format(total_amount / live_rates.usd_inr_rate) if live_rates.usd_inr_rate else 'N/A' }}</div>
+                </div>
+            </div>
+            {% if category_totals %}
+            <div class="category-summary">
+                {% for cat, amt in category_totals.items() %}
+                <a href="/filter/{{ cat }}" class="category-tag">{{ cat }}: Rs{{ "%.2f"|format(amt) }}</a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        
+        {% if budget_data %}
+        <div class="card">
+            <h2>Budget Progress</h2>
+            <div class="budget-section">
+                {% for budget in budget_data %}
+                <div class="budget-item">
+                    <div class="budget-header">
+                        <span class="budget-category">{{ budget.category }}</span>
+                        <span class="budget-amounts">Rs{{ "%.2f"|format(budget.spent) }} / Rs{{ "%.2f"|format(budget.limit) }}</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill {{ budget.status }}" style="width: {{ budget.percent if budget.percent < 100 else 100 }}%"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if filter_category %}
+        <div class="filter-banner">
+            <span>Showing expenses for category: <strong>{{ filter_category }}</strong></span>
+            <a href="/">Show all expenses</a>
+        </div>
+        {% endif %}
+        
+        <div class="card">
+            <h2>All Expenses</h2>
+            {% if expenses %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for expense in expenses %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ expense.description }}</td>
+                        <td class="amount">Rs{{ "%.2f"|format(expense.amount) }}</td>
+                        <td><span class="category-badge">{{ expense.category }}</span></td>
+                        <td>{{ expense.formatted_timestamp }}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-small btn-edit" onclick="showEditForm({{ expense.id }})">Edit</button>
+                                <form action="/delete/{{ expense.id }}" method="POST" style="display:inline;" onsubmit="return confirm('Delete this expense?');">
+                                    <button type="submit" class="btn-small btn-delete">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr id="edit-form-{{ expense.id }}" class="edit-form">
+                        <td colspan="6">
+                            <form action="/edit/{{ expense.id }}" method="POST" class="edit-form-row">
+                                <input type="text" name="description" value="{{ expense.description }}" required>
+                                <input type="number" name="amount" value="{{ expense.amount }}" step="0.01" min="0.01" required>
+                                <input type="text" name="category" value="{{ expense.category }}" required>
+                                <button type="submit" class="btn-small btn-edit">Save</button>
+                                <button type="button" class="btn-small btn-cancel" onclick="cancelEdit({{ expense.id }})">Cancel</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">No expenses found. Add your first expense above!</div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <script>
+        function showEditForm(id) {
+            document.querySelectorAll('.edit-form').forEach(f => f.classList.remove('active'));
+            document.getElementById('edit-form-' + id).classList.add('active');
+        }
+        
+        function cancelEdit(id) {
+            document.getElementById('edit-form-' + id).classList.remove('active');
+        }
+    </script>
+</body>
+</html>
